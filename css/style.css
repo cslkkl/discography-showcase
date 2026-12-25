@@ -3876,3 +3876,10 @@ html.has-msb { scroll-padding-bottom: 176px; }
   .msb.is-up { transform: translate(var(--msb-x), 0); }
 
 }
+
+/* 年份时间轴 */
+.timeline-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.timeline-row { display: flex; gap: 16px; align-items: baseline; padding: 6px 0; }
+.tl-year { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tl-count { opacity: 0.8; }
+.tl-albums { opacity: 0.6; }

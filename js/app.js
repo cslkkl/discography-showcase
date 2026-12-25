@@ -968,6 +968,27 @@
     host.appendChild(f);
   }
 
+  /* ── timeline ───────────────────────────────────────────────────────── */
+  function renderTimeline() {
+    var host = $('#timelineList');
+    if (!host) return;
+    var rows = (JC && JC.timeline) || [];
+    var f = frag();
+    rows.forEach(function (t) {
+      var li = el('li', 'timeline-row');
+      li.innerHTML =
+        '<span class="tl-year">' +
+        esc(String(t.year)) +
+        '</span><span class="tl-count">' +
+        esc(String(t.count)) +
+        ' 首</span><span class="tl-albums">' +
+        esc(String((t.albums || []).length)) +
+        ' 张专辑</span>';
+      f.appendChild(li);
+    });
+    host.appendChild(f);
+  }
+
   /* ── year rings ─────────────────────────────────────────────────────── */
   var ringNodes = [],
     legendNodes = [],
@@ -4440,6 +4461,7 @@
     renderRack();
     renderChrono();
     renderEras();
+    renderTimeline();
     renderWall();
     renderGrowth();
     renderGaps();
@@ -4472,6 +4494,7 @@
     'rackTrack',
     'chronoList',
     'erasList',
+    'timelineList',
     'wallGrid',
     'picksList',
     'ringsLegend',
