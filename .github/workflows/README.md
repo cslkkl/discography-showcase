@@ -1,26 +1,26 @@
 # .github/workflows/ — CI 说明
 
-- 職責：push 後在獨立環境跑唯讀校驗
-- 與本地鉤子的分工：本地鉤子只跑本次 diff 觸達的模組並可自動修；CI 跑全量且只讀
-- 兩者呼叫 `scripts/` 內同一份腳本，不各自內聯邏輯
+- 职责：push 后在独立环境跑唯读校验
+- 与本地钩子的分工：本地钩子只跑本次 diff 触达的模组并可自动修；CI 跑全量且只读
+- 两者呼叫 `scripts/` 内同一份脚本，不各自内联逻辑
 
-## 檔案
+## 档案
 
 ### `ci.yml`
 
-- 觸發：push 到任意分支、以及針對 `main` 的 pull request
-- 步驟：`npm ci` → `eslint .` → `prettier --check .` → 連結校驗 → 行尾校驗
-- 只讀：不執行 `--write`，不提交任何變更
+- 触发：push 到任意分支、以及针对 `main` 的 pull request
+- 步骤：`npm ci` → `eslint .` → `prettier --check .` → 连结校验 → 行尾校验
+- 只读：不执行 `--write`，不提交任何变更
 
-## 變更影響路由
+## 变更影响路由
 
-改這裡 → 必跑：
+改这里 → 必跑：
 
-- 任何 workflow → 本地先跑一遍等價命令（`npm run check`），確認全綠
-- 新增檢查項 → 同步 [../../AGENTS.md](../../AGENTS.md) 的驗證快照與本檔
+- 任何 workflow → 本地先跑一遍等价命令（`npm run check`），确认全绿
+- 新增检查项 → 同步 [../../AGENTS.md](../../AGENTS.md) 的验证快照与本档
 
 ## 已知限制
 
-CI 在每次 push 後執行；本地以 `npm run check` 為同一套檢查，結果應與 CI 一致。
+CI 在每次 push 后执行；本地以 `npm run check` 为同一套检查，结果应与 CI 一致。
 
-使用約束見 [AGENTS.md](AGENTS.md)。
+使用约束见 [AGENTS.md](AGENTS.md)。
