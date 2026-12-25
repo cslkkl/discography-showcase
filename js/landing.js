@@ -266,12 +266,15 @@
     }
   }
 
+  /* ≤620px：远端（|off|=2）被相邻封面 100% 包住（真实 :hover 0/5016），纯死重 → 一起标 hidden */
+  var narrowMq = window.matchMedia ? window.matchMedia('(max-width: 620px)') : null;
+
   function paint(withAnnounce) {
     var a = D.artists[D.order[curIndex]];
 
     groups.forEach(function (g, i) {
       var off = offsetOf(i);
-      var far = Math.abs(off) > 2;
+      var far = Math.abs(off) > 2 || (narrowMq && narrowMq.matches && Math.abs(off) === 2);
       g.li.setAttribute('data-off', String(off));
       g.li.hidden = far;
       g.btn.setAttribute('aria-pressed', String(i === curIndex));
@@ -504,6 +507,10 @@
   paint(false);
   paintLang();
   walk(document.body);
+  if (narrowMq && narrowMq.addEventListener)
+    narrowMq.addEventListener('change', function () {
+      paint(false);
+    });
 
   /* 入口的三階段入場（品牌 → 唱片架 → 資訊區）由 CSS 以 animation-delay 排程，
      JS 只切類：序列跑完才移除 ld-booting、加上 is-ready，讓基礎態接管。

@@ -3730,6 +3730,8 @@ html.has-msb { scroll-padding-bottom: 176px; }
   .sheet-sect { margin-top: 6px; }
   /* landing: 封面組縮到可用寬度的 55% 至 65%，姓名列容許兩三行，箭頭不覆蓋姓名 */
   .ld-hero { --ld-cover: clamp(168px, 58vw, 238px); }
+  /* 窄屏时 |off|=2 的远封面被相邻 100% 包住，纯死重 → 一并隐藏 */
+  .ld-group[data-off='2'], .ld-group[data-off='-2'] { display: none; }
   /* 入口銘牌在窄屏：三行都留（起始年是品牌感的一部分，實測 390px 下
      印章＋銘牌 208px、語言鈕 72px、間距 16px 共 296px，仍在 350px 內），
      只把行距與字距收一階 */
