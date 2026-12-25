@@ -16,7 +16,8 @@
 
    自引用怎麼避免：STAGE_VERSION 的**值本身**不進雜湊——算雜湊前先把那一行歸一化，
    否則會變成「寫進去 → 內容變 → 雜湊變 → 再寫」永遠不收敛。
-   這與 data.js 被排除是同一個道理（它會隨建置狀態漂移，算進來版本就對不上）。
+   這與 data.js 被排除是同一個道理（它會隨建置狀態漂移，算進來版本就對不上）——
+   所以 data.js 走**自己的一把** dataStamp（單獨算它內容的雜湊），不改全域 stamp。
 
    用法：node _data/stamp-assets.mjs [版本字串]
    不給版本時自動按內容雜湊算；值不變時不動檔案。 */
@@ -128,6 +129,14 @@ function contentStamp() {
 
 const stamp = argv[0] || contentStamp();
 
+/* data.js 單獨一把：它會隨 build / build:local 兩種狀態變，不進全域 hash；
+   但改了資料也要讓 HTML 的引用換號，否則使用者會拿舊 data.js（明明有歌詞卻說沒有）。 */
+const dataStamp = crypto
+  .createHash('sha256')
+  .update(fs.readFileSync(path.join(root, 'js/data.js')))
+  .digest('hex')
+  .slice(0, 8);
+
 const FILES = ['index.html', 'artist.html'];
 const RE =
   /(src|href)="((?:js\/[A-Za-z0-9_.-]+\.js|css\/[A-Za-z0-9_.-]+\.css|assets\/fonts\/fonts\.css))(\?v=[^"]*)?"/g;
@@ -136,7 +145,9 @@ let changed = 0;
 for (const f of FILES) {
   const p = path.join(root, f);
   const before = fs.readFileSync(p, 'utf8');
-  const after = before.replace(RE, (m, attr, url) => `${attr}="${url}?v=${stamp}"`);
+  const after = before
+    .replace(RE, (m, attr, url) => `${attr}="${url}?v=${stamp}"`)
+    .replace(/(src="js\/data\.js)\?v=[^"]*"/g, `$1?v=${dataStamp}"`);
   if (after !== before) {
     fs.writeFileSync(p, after, 'utf8');
     changed++;
