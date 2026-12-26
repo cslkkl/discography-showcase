@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/icon.png" alt="discography-showcase — 彩色年轮唱片" width="96" height="96">
+</p>
+
 # 声之年轮
 
 以年轮与数据陈列歌手的完整录音室目录：八位歌手、90 张专辑、1,104 首曲目，
